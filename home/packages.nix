@@ -13,6 +13,11 @@
     zed-editor
     nautilus
     gcc
+    rustc
+    cargo
+    rustfmt
+    clippy
+    rust-analyzer
     capitaine-cursors
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default

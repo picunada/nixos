@@ -18,19 +18,28 @@
       url = "github:noctalia-dev/noctalia/legacy-v4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    qylock = {
+      url = "github:Darkkal44/qylock";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, qylock, ... }@inputs: {
+    # REPLACE: rename "goku" to whatever hostname you like, and update hosts/goku/ accordingly
     nixosConfigurations.goku = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/goku
         ./system/1password.nix
+        qylock.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.backupFileExtension = "bak";
           home-manager.extraSpecialArgs = { inherit inputs; };
+          # REPLACE: change "xlayst" to your username
           home-manager.users.xlayst = import ./home;
         }
       ];

@@ -111,7 +111,7 @@
               icon = "rocket";
               iconColor = "none";
               id = "Launcher";
-              useDistroLogo = false;
+              useDistroLogo = true;
             }
             {
               clockColor = "none";
@@ -285,7 +285,7 @@
         manualSunrise = "06:30";
         manualSunset = "18:30";
         monitorForColors = "";
-        predefinedScheme = "Monochrome";
+        predefinedScheme = "GitHub Dark";
         schedulingMode = "off";
         syncGsettings = true;
         useWallpaperColors = false;
