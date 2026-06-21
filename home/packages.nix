@@ -4,6 +4,7 @@
     foot
     fuzzel
     discord
+    vesktop
     telegram-desktop
     codex
     spotify

@@ -607,9 +607,9 @@
         hideWallpaperFilenames = false;
         linkLightAndDarkWallpapers = true;
         monitorDirectories = [];
-        overviewBlur = 0;
+        overviewBlur = 50;
         overviewEnabled = true;
-        overviewTint = 0;
+        overviewTint = 50;
         panelPosition = "follow_bar";
         randomIntervalSec = 300;
         setWallpaperOnAllMonitors = true;

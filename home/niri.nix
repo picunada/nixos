@@ -12,6 +12,11 @@
         XDG_SESSION_TYPE "wayland"
     }
 
+    debug {
+      // Allows notification actions and window activation from Noctalia.
+      honor-xdg-activation-with-invalid-serial
+    }
+
     prefer-no-csd
     screenshot-path null
 
@@ -117,6 +122,13 @@
         }
     }
 
+    blur {
+      passes 3        // more passes = stronger blur (default: 3)
+      offset 3.0      // sample distance per pass (default: 3.0)
+      noise 0.03      // grain overlay (default: 0.02)
+      saturation 1.0  // color saturation boost (default: 1.5)
+    }
+
     window-rule {
         geometry-corner-radius 20 // Set every window radius to 20
         clip-to-geometry true
@@ -145,8 +157,15 @@
     }
 
     layer-rule {
-        match namespace="^noctalia-wallpaper*"
-        place-within-backdrop true
+      match namespace="^noctalia-overview*"
+      place-within-backdrop true
+    }
+
+    layer-rule {
+      match namespace="^noctalia-(background|launcher-overlay|dock)-.*$"
+      background-effect {
+        xray false
+      }
     }
 
     window-rule {
